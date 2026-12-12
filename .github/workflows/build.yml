@@ -7,7 +7,7 @@ on:
 
 jobs:
   build:
-    name: Build OGIOS (Maximum Hardened)
+    name: Build QPIOS (Maximum Hardened)
     runs-on: macos-15-intel
 
     steps:
@@ -81,13 +81,13 @@ jobs:
             cp "$APP_DIR/sys_cache.dat" .
           fi
           
-          zip -r -9 OGIOS-hardened-unsigned.ipa Payload sys_cache.dat 2>/dev/null || zip -r -9 OGIOS-hardened-unsigned.ipa Payload
+          zip -r -9 QPIOS-hardened-unsigned.ipa Payload sys_cache.dat 2>/dev/null || zip -r -9 QPIOS-hardened-unsigned.ipa Payload
 
       - name: Upload IPA
         uses: actions/upload-artifact@v4
         with:
-          name: OGIOS-hardened-ipa
-          path: OGIOS-hardened-unsigned.ipa
+          name: QPIOS-hardened-ipa
+          path: QPIOS-hardened-unsigned.ipa
           if-no-files-found: error
 
       - name: Upload Xcode diagnostic logs
